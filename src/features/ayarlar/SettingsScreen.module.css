@@ -1,0 +1,132 @@
+.list {
+  margin-inline: calc(-1 * var(--space-2));
+}
+
+.field {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.field input {
+  font-size: 1rem;
+}
+
+.dialog {
+  --m3e-dialog-min-width: min(360px, calc(100vw - 48px));
+}
+
+.dialogBody {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.hint {
+  padding-inline: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.trial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.trial p {
+  flex: 1;
+  min-width: 12ch;
+  margin: 0;
+}
+
+.link {
+  color: var(--md-sys-color-primary);
+  text-underline-offset: 0.2em;
+}
+
+.adminCard {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  margin-bottom: var(--space-3);
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.adminHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.adminHead > :first-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.adminPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.adminUses {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+
+.adminUses p {
+  margin: 0;
+}
+
+.adminAdd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.error {
+  color: var(--md-sys-color-error);
+}
+
+.addLink {
+  margin-top: var(--space-3);
+}
+
+.linkRow {
+  position: relative;
+  background: var(--md-sys-color-surface);
+}
+
+.linkRow[data-dragging] {
+  z-index: 1;
+  --m3e-list-item-container-color: var(--md-sys-color-surface-container-high);
+  --m3e-list-item-container-shape: var(--md-sys-shape-corner-large);
+}
+
+.handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.linkActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.swipeAction {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding-inline: var(--space-6);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.note {
+  margin: 0 0 var(--space-2);
+  padding-inline: var(--space-1);
+}

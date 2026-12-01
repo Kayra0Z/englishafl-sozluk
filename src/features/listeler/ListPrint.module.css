@@ -1,0 +1,65 @@
+.item {
+  padding-block-end: var(--space-3);
+  border-block-end: 0.5pt solid var(--print-rule);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.word {
+  font-weight: 600;
+}
+
+.ipa {
+  font: var(--print-font-note);
+  color: var(--print-ink-muted);
+}
+
+.badge,
+.examBadge {
+  padding: 0.5pt 4pt;
+  border-radius: 2.5pt;
+  font: var(--print-font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  border: 0.5pt solid var(--print-rule);
+  color: var(--print-ink-muted);
+}
+
+.examBadge {
+  border: 0.5pt solid var(--print-accent);
+  color: var(--print-accent);
+}
+
+.meanings {
+  margin: var(--space-1) 0 0;
+  text-wrap: pretty;
+}
+
+.sentence {
+  margin: var(--space-1) 0 0;
+  font-size: 10.5pt;
+  font-style: italic;
+  color: var(--print-ink-muted);
+  text-wrap: pretty;
+}
+
+.highlight {
+  color: var(--print-ink);
+  font-weight: 600;
+}
+
+.note {
+  margin: var(--space-1) 0 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 1.5pt solid var(--print-accent);
+  font: var(--print-font-note);
+  white-space: pre-line;
+}

@@ -1,0 +1,96 @@
+.ask {
+  width: 100%;
+}
+
+.box {
+  display: grid;
+  align-content: center;
+  min-height: var(--space-10);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  animation: settle var(--motion-pop) backwards;
+}
+
+.box p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  --m3e-icon-size: var(--space-5);
+}
+
+.thinking {
+  animation: breathe 1.4s ease-in-out infinite;
+}
+
+.meaning {
+  animation: rise var(--motion-page) backwards;
+}
+
+.more {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--motion-page);
+}
+
+@starting-style {
+  .more {
+    grid-template-rows: 0fr;
+  }
+}
+
+.by {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: var(--space-1);
+  color: inherit;
+  opacity: 0.8;
+  animation: rise var(--motion-page) 80ms backwards;
+}
+
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-1));
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking {
+    animation: none;
+  }
+}

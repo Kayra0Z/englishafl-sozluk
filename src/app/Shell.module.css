@@ -1,0 +1,79 @@
+.shell {
+  display: grid;
+  height: 100dvh;
+  grid-template: "rail content" minmax(0, 1fr) / auto minmax(0, 1fr);
+}
+
+.shell[data-compact="true"] {
+  grid-template: "content" minmax(0, 1fr) "bar" auto / minmax(0, 1fr);
+}
+
+.shell[data-immersive="true"] {
+  grid-template: "content" minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.content {
+  grid-area: content;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: max(var(--space-10), env(safe-area-inset-top));
+  padding-left: env(safe-area-inset-left);
+  background: var(--md-sys-color-surface);
+}
+
+.brand {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+}
+
+.brandIcon {
+  display: block;
+  border-radius: 22%;
+}
+
+.wordmark {
+  display: grid;
+  margin: 0;
+  font-weight: 500;
+  text-align: center;
+}
+
+.railItems {
+  flex: 1;
+  min-height: 0;
+  --m3e-nav-rail-top-space: var(--space-6);
+}
+
+.railFooter {
+  padding: var(--space-4) 0 max(var(--space-6), env(safe-area-inset-bottom)) calc(var(--space-5) + var(--space-2));
+}
+
+.bar {
+  grid-area: bar;
+  min-width: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--md-sys-color-surface-container);
+  --m3e-nav-bar-container-color: var(--md-sys-color-surface-container);
+  --m3e-nav-bar-vertical-item-width: 0px;
+}
+
+.icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-1));
+  inset-inline-start: calc(100% - var(--space-2));
+}

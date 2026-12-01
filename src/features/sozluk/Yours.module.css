@@ -1,0 +1,52 @@
+.body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.body p {
+  margin: 0;
+}
+
+.note {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.edit {
+  justify-self: start;
+  margin-inline-start: calc(-1 * var(--space-3));
+}
+
+.dialog {
+  --m3e-dialog-min-width: min(100vw - var(--space-8), 28rem);
+}
+
+.field {
+  width: 100%;
+}
+
+.field textarea {
+  font: inherit;
+  font-size: max(1rem, 16px);
+  resize: none;
+}
+
+.examples {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.examples p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.example {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.remembered {
+  display: grid;
+  gap: var(--space-1);
+}

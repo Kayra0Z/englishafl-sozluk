@@ -1,0 +1,152 @@
+.header h2 {
+  flex: 1;
+  min-width: 0;
+}
+
+.content {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.start {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.modes {
+  justify-self: start;
+}
+
+.result {
+  display: grid;
+}
+
+.thinking {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  text-align: center;
+  animation: reveal var(--motion-fade) backwards;
+}
+
+.thinking > p {
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.chart {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.chart > * {
+  animation: rise var(--motion-page) backwards;
+}
+
+.chart > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.chart > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.chart > :nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.chart > :nth-child(n + 5) {
+  animation-delay: 280ms;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart > *,
+  .thinking,
+  .thinking > p {
+    animation: none;
+  }
+}
+
+.senses,
+.lines,
+.notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.senses {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sense {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.meaning,
+.synonyms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+.pos {
+  color: var(--md-sys-color-primary);
+}
+
+.synonyms {
+  margin-top: var(--space-1);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lines {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.confusable {
+  display: grid;
+}
+
+.notes {
+  display: grid;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-4);
+  list-style: disc;
+}
+
+.sans {
+  font-family: var(--font-sans);
+}

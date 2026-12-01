@@ -1,0 +1,188 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: default;
+  touch-action: manipulation;
+}
+
+.selectable,
+input,
+textarea,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+  cursor: auto;
+}
+
+img,
+a {
+  -webkit-user-drag: none;
+}
+
+m3e-theme,
+#root {
+  display: block;
+  height: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-rise));
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+.rise {
+  animation: rise-in var(--motion-enter) both;
+  animation-delay: calc(var(--motion-stagger-start) + var(--i, 0) * var(--motion-stagger));
+}
+.pop {
+  animation: pop-in var(--motion-page) both;
+  animation-delay: var(--motion-stagger-start);
+}
+
+.pop-now {
+  animation: pop-in var(--motion-pop) both;
+}
+
+@keyframes crossfade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes crossfade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes arrive-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+@keyframes leave-out {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+html[data-crossfade]::view-transition-old(root) {
+  display: block;
+  animation: crossfade-out var(--motion-crossfade) both;
+}
+html[data-crossfade]::view-transition-new(root) {
+  animation: crossfade-in var(--motion-crossfade) both;
+}
+html[data-crossfade="arrive"]::view-transition-old(root) {
+  animation: leave-out var(--motion-crossfade) both;
+}
+html[data-crossfade="arrive"]::view-transition-new(root) {
+  animation:
+    crossfade-in var(--motion-crossfade) both,
+    arrive-in var(--motion-enter) both;
+}
+
+m3e-assist-chip,
+m3e-suggestion-chip,
+m3e-filter-chip,
+m3e-input-chip,
+m3e-chip {
+  max-width: 100%;
+}
+
+m3e-chip-set {
+  max-width: 100%;
+  min-width: 0;
+}
+
+m3e-list-action[aria-current="true"] {
+  --m3e-list-item-container-color: var(--md-sys-color-secondary-container);
+  --m3e-list-item-label-text-color: var(--md-sys-color-on-secondary-container);
+  --m3e-list-item-supporting-text-color: var(--md-sys-color-on-secondary-container);
+  --m3e-list-item-container-shape: var(--md-sys-shape-corner-large);
+}
+
+@media (max-width: 599px) {
+  :root {
+    --m3e-snackbar-margin: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(headword) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}

@@ -1,0 +1,40 @@
+.entry {
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2.5pt solid var(--print-rule);
+}
+
+.entry[data-color="yellow"] {
+  border-inline-start-color: var(--reader-swatch-yellow, #c59b00);
+}
+
+.entry[data-color="green"] {
+  border-inline-start-color: var(--reader-swatch-green, #3a8f5c);
+}
+
+.entry[data-color="blue"] {
+  border-inline-start-color: var(--reader-swatch-blue, #3d75b8);
+}
+
+.entry[data-color="pink"] {
+  border-inline-start-color: var(--reader-swatch-pink, #b85378);
+}
+
+.quote {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.label {
+  font: var(--print-font-note);
+  font-weight: 600;
+  color: var(--print-ink-muted);
+}
+
+.note {
+  margin: var(--space-2) 0 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 1.5pt solid var(--print-accent);
+  font: var(--print-font-note);
+  white-space: pre-line;
+  text-wrap: pretty;
+}

@@ -1,0 +1,147 @@
+.list {
+  margin-inline: calc(-1 * var(--space-2));
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.badge[data-builtin="true"] {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.study {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.studyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.count {
+  padding-inline: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+
+.summary {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dialog {
+  --m3e-dialog-min-width: min(360px, calc(100vw - 48px));
+}
+
+.field {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.field input {
+  font-size: 1rem;
+}
+
+.newList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2) env(safe-area-inset-bottom);
+}
+
+.newList .field {
+  flex: 1;
+  margin-top: 0;
+}
+
+.search {
+  width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.filters {
+  margin-bottom: var(--space-3);
+}
+
+.search input {
+  font-size: 1rem;
+}
+
+.hint {
+  padding-inline: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+
+.entry {
+  position: relative;
+}
+
+.entry[data-dragging] {
+  z-index: 1;
+  --m3e-list-item-container-color: var(--md-sys-color-surface-container-high);
+  --m3e-list-item-container-shape: var(--md-sys-shape-corner-large);
+}
+
+.handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.swipeAction {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding-inline: var(--space-6);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.today {
+  --m3e-card-padding: var(--space-4);
+}
+
+.todayBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.todayBody p {
+  margin: 0;
+}
+
+.field textarea {
+  font: inherit;
+  font-size: max(1rem, 16px);
+  resize: none;
+}
+
+.pasteHint {
+  margin: var(--space-2) 0 0;
+}
+
+.reminderActions {
+  display: flex;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.rowSupport {
+  display: grid;
+  gap: var(--space-2);
+}

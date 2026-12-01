@@ -1,0 +1,14 @@
+.more {
+  position: relative;
+  height: 0;
+}
+
+.mark {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 200dvh;
+  visibility: hidden;
+  pointer-events: none;
+}

@@ -1,0 +1,48 @@
+import { defineStrings } from "./i18n";
+
+export const LIB = defineStrings({
+  tr: {
+    copied: "Panoya kopyalandı",
+    copyFailed: "Kopyalanamadı",
+    offline: "Çevrimdışısınız. Daha önce açtığınız kelimeler ve listeleriniz çalışmaya devam eder.",
+    online: "Tekrar çevrimiçisiniz",
+    updateReady: "Yeni sürüm hazır",
+    reload: "Yenile",
+    updatedElsewhere: "EnglishAFL Sözlük başka bir sekmede güncellendi.",
+    storageFull: "Depolama alanı dolu. Ayarlar → Veriler ve depolama bölümünden yer açabilirsiniz.",
+    saveFailed: "Kaydedilemedi. Tekrar deneyin.",
+    notABackup: "Bu dosya bir EnglishAFL Sözlük yedeği değil.",
+    newerBackup: "Bu yedek daha yeni bir sürümle alınmış. Önce uygulamayı güncelleyin.",
+    corruptBackup: "Yedek dosyası bozuk, geri yüklenemedi.",
+    otherSpace: (language: string, modes: string) =>
+      `Bu yedekte ${language} verileriniz var. Geri yüklemek için ${modes} moduna geçin.`,
+    or: (a: string, b: string) => `${a} ya da ${b}`,
+    neverBackedUp: "Kelimeleriniz hiç yedeklenmedi",
+    lastBackup: (days: number) => `Son yedek ${days} gün önce alındı`,
+    fileOpenFailed: "Dosya açılamadı.",
+    openFailed: "Paylaşılan içerik açılamadı.",
+    close: "Kapat",
+  },
+  en: {
+    copied: "Copied to the clipboard",
+    copyFailed: "Couldn't copy",
+    offline: "You're offline. Words you opened before and your lists still work.",
+    online: "You're back online",
+    updateReady: "A new version is ready",
+    reload: "Reload",
+    updatedElsewhere: "EnglishAFL Sözlük was updated in another tab.",
+    storageFull: "Storage is full. Free up space in Settings → Data and storage.",
+    saveFailed: "Couldn't save. Try again.",
+    notABackup: "This file isn't an EnglishAFL Sözlük backup.",
+    newerBackup: "This backup was made by a newer version. Update the app first.",
+    corruptBackup: "The backup file is damaged and couldn't be restored.",
+    otherSpace: (language: string, modes: string) =>
+      `This backup holds your ${language} data. Switch to ${modes} to restore it.`,
+    or: (a: string, b: string) => `${a} or ${b}`,
+    neverBackedUp: "Your words have never been backed up",
+    lastBackup: (days: number) => `Last backup ${days} ${days === 1 ? "day" : "days"} ago`,
+    fileOpenFailed: "The file couldn't be opened.",
+    openFailed: "The shared item couldn't be opened.",
+    close: "Close",
+  },
+});

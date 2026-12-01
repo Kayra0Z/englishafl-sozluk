@@ -1,0 +1,144 @@
+.screen {
+  position: relative;
+  height: 100%;
+}
+
+.scroller {
+  height: 100%;
+  overflow-y: auto;
+
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+
+.appBar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  --m3e-app-bar-padding-left: max(var(--space-1), env(safe-area-inset-left));
+  --m3e-app-bar-padding-right: max(var(--space-1), env(safe-area-inset-right));
+
+  --m3e-app-bar-large-heading-padding-left: max(var(--screen-padding), calc((100% - var(--content-max)) / 2));
+  --m3e-app-bar-medium-heading-padding-left: max(var(--screen-padding), calc((100% - var(--content-max)) / 2));
+}
+
+.title {
+  font-optical-sizing: auto;
+}
+
+.title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.body {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--screen-padding));
+  margin-inline: auto;
+  padding: var(--space-2) max(var(--screen-padding), env(safe-area-inset-right)) var(--space-12)
+    max(var(--screen-padding), env(safe-area-inset-left));
+}
+
+.body[data-has-fab] {
+  padding-bottom: calc(var(--space-12) + var(--space-12));
+}
+
+.body[data-enter] > * {
+  animation: rise var(--motion-enter) both;
+  animation-delay: calc(var(--motion-stagger-start) + 7 * var(--motion-stagger));
+}
+.body[data-enter] > :nth-child(1) {
+  animation-delay: var(--motion-stagger-start);
+}
+.body[data-enter] > :nth-child(2) {
+  animation-delay: calc(var(--motion-stagger-start) + var(--motion-stagger));
+}
+.body[data-enter] > :nth-child(3) {
+  animation-delay: calc(var(--motion-stagger-start) + 2 * var(--motion-stagger));
+}
+.body[data-enter] > :nth-child(4) {
+  animation-delay: calc(var(--motion-stagger-start) + 3 * var(--motion-stagger));
+}
+.body[data-enter] > :nth-child(5) {
+  animation-delay: calc(var(--motion-stagger-start) + 4 * var(--motion-stagger));
+}
+.body[data-enter] > :nth-child(6) {
+  animation-delay: calc(var(--motion-stagger-start) + 5 * var(--motion-stagger));
+}
+.body[data-enter] > :nth-child(7) {
+  animation-delay: calc(var(--motion-stagger-start) + 6 * var(--motion-stagger));
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-rise));
+  }
+}
+
+.scroller[data-fill] {
+  display: flex;
+  flex-direction: column;
+}
+
+.scroller[data-fill] > .body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.chromeTop,
+.chromeBottom {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 2;
+  transition:
+    transform var(--motion-page),
+    opacity var(--motion-fade);
+}
+
+.chromeTop {
+  top: 0;
+}
+
+.chromeTop .appBar {
+  position: static;
+}
+
+.chromeBottom {
+  bottom: 0;
+}
+
+.chromeTop[data-hidden] {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.chromeBottom[data-hidden] {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chromeTop,
+  .chromeBottom {
+    transition: opacity var(--motion-fade);
+  }
+
+  .chromeTop[data-hidden],
+  .chromeBottom[data-hidden] {
+    transform: none;
+  }
+}
+
+.fab {
+  position: absolute;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: var(--space-4);
+  z-index: 3;
+}
